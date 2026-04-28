@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API 设置 - 中文方言朗读</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 14px;
+      color: #333;
+    }
+    h1 { font-size: 18px; margin-bottom: 20px; }
+    label { display: block; margin-bottom: 4px; color: #555; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 8px;
+      background: #1a5fb4;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: #1648a0; }
+    .hint { font-size: 12px; color: #555; margin-top: 4px; }
+    .hint.box { background: #f5f5f5; padding: 12px; border-radius: 8px; margin-bottom: 16px; border-left: 4px solid #1a5fb4; }
+    .hint.box a { color: #1a5fb4; }
+    code { background: #eee; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    .saved { margin-top: 12px; color: #27ae60; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>豆包语音 API 设置</h1>
+  <p class="hint">本扩展使用火山引擎 <strong>大模型语音合成 API</strong>（HTTP 一次性合成），接口：<code>https://openspeech.bytedance.com/api/v1/tts</code>，鉴权：Header <code>Authorization: Bearer;${token}</code>，App ID / Access Token / Secret Key 从控制台「服务接口认证信息」获取。<br>
+    <a href="https://www.volcengine.com/docs/6561/1257584?lang=zh" target="_blank">大模型语音合成 API 文档</a> · <a href="https://www.volcengine.com/docs/6561/196768#q1" target="_blank">控制台使用FAQ</a></p>
+  <p class="hint">请填写控制台中的 <strong>App ID</strong>、<strong>Access Token</strong>（推荐）及 <strong>Secret Key（密钥）</strong>。</p>
+  <div class="hint box">
+    <strong>控制台「编辑应用」里需要启用的接口：</strong><br>
+    在弹窗中请勾选：<strong>语音合成</strong>、<strong>语音合成大模型 字符版</strong>（本扩展使用这两种能力）。保存后，该应用的 Token 即可用于下方配置。
+  </div>
+  <div class="hint box" style="border-left-color: #c0392b;">
+    <strong>若一直报「requested grant not found」：</strong><br>
+    ① 确认进入的是<strong>同一个应用</strong>（应用详情里的 APP ID 与上面填的完全一致），且该应用下「语音合成大模型-字符版」实例为<strong>运行中</strong>、字数包有余量。<br>
+    ② 从该应用页的<strong>服务接口认证信息</strong>重新复制 APP ID、Access Token、Secret Key（不要多空格、不要换行），粘贴后保存。<br>
+    ③ 若仍失败，请在控制台<strong>新建一个应用</strong>，在「编辑应用」中只勾选<strong>语音合成大模型 字符版</strong>，开通后使用新应用的凭证填入下方。详见 <a href="https://www.volcengine.com/docs/6561/2119699" target="_blank">快速入门（新版控制台）</a>。
+  </div>
+  <label for="appId">App ID</label>
+  <input type="text" id="appId" placeholder="必填，从控制台应用详情获取">
+  <label for="accessToken">Access Token（推荐，解决 401 grant not found）</label>
+  <input type="password" id="accessToken" placeholder="控制台应用详情页与 App ID 同页的 Token">
+  <label for="apiKey">Secret Key（密钥，可选，与 App ID 同填时优先用 Access Token）</label>
+  <input type="password" id="apiKey" placeholder="控制台「服务接口认证信息」中的 Secret Key">
+  <button id="save">保存</button>
+  <div class="saved" id="saved" style="display:none;">已保存</div>
+  <script src="options.js"></script>
+</body>
+</html>
